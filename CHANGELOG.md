@@ -33,3 +33,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   301, chacun en Normal et Sadique), titres raccourcis au format
   « Mode « X » - Y », et médailles de rang (or/argent/bronze, cibles verte et
   rouge pour les rangs 4 et 5).
+- Titres (h1/h2) en ambre `#FFD54F` avec ombre portée : contraste 7.5:1 sur le
+  fond violet `#6F0081`, conforme WCAG 2.1.

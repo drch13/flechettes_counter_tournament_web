@@ -35,3 +35,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rouge pour les rangs 4 et 5).
 - Titres (h1/h2) en ambre `#FFD54F` avec ombre portée : contraste 7.5:1 sur le
   fond violet `#6F0081`, conforme WCAG 2.1.
+- `README.md` : fonctionnalités, modes, sous-modes, règles et lancement.

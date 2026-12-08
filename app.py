@@ -131,8 +131,9 @@ def calculer_classement(conn, tournoi_id):
     )
 
 
-def hof_toujours_plus(conn):
-    """Top 5 historique des plus gros scores de fléchettes (mode Toujours plus)."""
+def hof_toujours_plus(conn, sous_mode):
+    """Top 5 historique des plus gros scores de fléchettes (mode Toujours plus,
+    pour un sous-mode donné)."""
     lignes = []
     rows = conn.execute(
         "SELECT m.id, m.date_fin, m.joueur1_id, m.joueur2_id, "
@@ -141,7 +142,8 @@ def hof_toujours_plus(conn):
         "JOIN tournoi t ON t.id = m.tournoi_id "
         "JOIN joueur j1 ON j1.id = m.joueur1_id "
         "JOIN joueur j2 ON j2.id = m.joueur2_id "
-        "WHERE t.mode = 'toujours_plus' AND m.statut = 'termine'"
+        "WHERE t.mode = 'toujours_plus' AND t.sous_mode = ? AND m.statut = 'termine'",
+        (sous_mode,),
     ).fetchall()
     for r in rows:
         s = scores_match(conn, r["id"])
@@ -155,9 +157,10 @@ def hof_toujours_plus(conn):
     return lignes[:5]
 
 
-def hof_cible(conn, target):
-    """Top 5 des parties remportées 'tout pile' (501 ou 301) en un minimum
-    de manches : joueur, manches utilisées (tri croissant), adversaire, date."""
+def hof_cible(conn, target, sous_mode):
+    """Top 5 des parties remportées 'tout pile' (501 ou 301, pour un sous-mode
+    donné) en un minimum de manches : joueur, manches utilisées (tri croissant),
+    adversaire, date."""
     rows = conn.execute(
         "SELECT m.manches_gagnantes, m.date_fin, m.joueur1_id, m.joueur2_id, "
         "m.vainqueur_id, j1.nom AS n1, j2.nom AS n2, v.nom AS nv "
@@ -166,9 +169,10 @@ def hof_cible(conn, target):
         "JOIN joueur j1 ON j1.id = m.joueur1_id "
         "JOIN joueur j2 ON j2.id = m.joueur2_id "
         "LEFT JOIN joueur v ON v.id = m.vainqueur_id "
-        "WHERE t.mode = ? AND m.statut = 'termine' AND m.manches_gagnantes IS NOT NULL "
+        "WHERE t.mode = ? AND t.sous_mode = ? AND m.statut = 'termine' "
+        "AND m.manches_gagnantes IS NOT NULL "
         "ORDER BY m.manches_gagnantes ASC, m.date_fin ASC",
-        (str(target),),
+        (str(target), sous_mode),
     ).fetchall()
     return [
         {
@@ -410,15 +414,29 @@ def saisir_manche(match_id):
     })
 
 
+NOMS_MODES = {"toujours_plus": "Toujours plus", "501": "501", "301": "301"}
+NOMS_SOUS_MODES = {"normal": "Normal", "sadique": "Sadique"}
+
+
 @app.route("/hall-of-fame")
 def hall_of_fame():
+    """6 Hall of Fame : un par combinaison mode x sous-mode."""
     conn = db.get_db()
-    return render_template(
-        "hall_of_fame.html",
-        hof_plus=hof_toujours_plus(conn),
-        hof_501=hof_cible(conn, 501),
-        hof_301=hof_cible(conn, 301),
-    )
+    sections = []
+    for mode in logique.MODES:
+        for sm in logique.SOUS_MODES:
+            if mode == "toujours_plus":
+                lignes = hof_toujours_plus(conn, sm)
+            else:
+                lignes = hof_cible(conn, int(mode), sm)
+            sections.append({
+                "mode": mode,
+                "mode_nom": NOMS_MODES[mode],
+                "sous_mode": sm,
+                "sous_mode_nom": NOMS_SOUS_MODES[sm],
+                "lignes": lignes,
+            })
+    return render_template("hall_of_fame.html", sections=sections)
 
 
 @app.route("/historique")

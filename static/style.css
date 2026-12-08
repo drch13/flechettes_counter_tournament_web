@@ -134,3 +134,19 @@ legend { padding: 0 0.4rem; font-weight: 600; }
 .pave p button { margin-right: 6px; background: #5e0f70; font-size: 0.85rem; }
 
 #resultat { font-weight: 600; color: #ffd54f; }
+
+/* Hall of Fame */
+.hof-titre {
+  color: #ffd54f; /* couleur provisoire, ajustée selon le choix de l'utilisateur */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.hof-vide { opacity: 0.7; font-style: italic; }
+th.rang, td.rang { width: 3rem; text-align: center; font-size: 1.25rem; }
+.cible {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 50%;
+  line-height: 1.4;
+}
+.cible-verte { background: rgba(76, 175, 80, 0.30); box-shadow: 0 0 0 2px #4caf50; }
+.cible-rouge { background: rgba(244, 67, 54, 0.28); box-shadow: 0 0 0 2px #f44336; }

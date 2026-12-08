@@ -29,3 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Historique des tournois archivés.
 - Frontend HTML/CSS/JS avec fond violet `#6F0081` en dégradé animé « shiny ».
 - Persistance SQLite (`data/flechettes.db`, ignoré par git).
+- Hall of Fame découpé en 6 sections (mode × sous-mode : Toujours plus / 501 /
+  301, chacun en Normal et Sadique), titres raccourcis au format
+  « Mode « X » - Y », et médailles de rang (or/argent/bronze, cibles verte et
+  rouge pour les rangs 4 et 5).

@@ -2,56 +2,47 @@
 {% block content %}
 <section class="card">
   <h1>Hall of Fame</h1>
-
-  <h2>Mode « Toujours plus » — top 5 des plus gros scores de fléchettes</h2>
-  {% if hof_plus %}
-    <table>
-      <tr><th>Joueur</th><th>Points marqués</th><th>Adversaire (ses points)</th><th>Date</th></tr>
-      {% for l in hof_plus %}
+  {% for s in sections %}
+    <h2 class="hof-titre">Mode « {{ s.mode_nom }} » - {{ s.sous_mode_nom }}</h2>
+    {% if s.lignes %}
+      <table>
         <tr>
-          <td>{{ l.joueur }}</td>
-          <td><strong>{{ l.total }}</strong></td>
-          <td>{{ l.adversaire }} ({{ l.total_adv }})</td>
-          <td>{{ (l.date or '')[:10] }}</td>
+          <th class="rang"></th>
+          <th>Joueur</th>
+          {% if s.mode == 'toujours_plus' %}
+            <th>Points marqués</th>
+            <th>Adversaire (ses points)</th>
+          {% else %}
+            <th>Manches utilisées</th>
+            <th>Adversaire</th>
+          {% endif %}
+          <th>Date</th>
         </tr>
-      {% endfor %}
-    </table>
-  {% else %}
-    <p>Aucune partie « Toujours plus » terminée pour le moment.</p>
-  {% endif %}
-
-  <h2>Mode « 501 » — top 5 des 501 réussis en minimum de manches</h2>
-  {% if hof_501 %}
-    <table>
-      <tr><th>Joueur</th><th>Manches utilisées</th><th>Adversaire</th><th>Date</th></tr>
-      {% for l in hof_501 %}
-        <tr>
-          <td>{{ l.joueur }}</td>
-          <td><strong>{{ l.manches }}</strong></td>
-          <td>{{ l.adversaire }}</td>
-          <td>{{ (l.date or '')[:10] }}</td>
-        </tr>
-      {% endfor %}
-    </table>
-  {% else %}
-    <p>Aucun 501 réussi « tout pile » pour le moment.</p>
-  {% endif %}
-
-  <h2>Mode « 301 » — top 5 des 301 réussis en minimum de manches</h2>
-  {% if hof_301 %}
-    <table>
-      <tr><th>Joueur</th><th>Manches utilisées</th><th>Adversaire</th><th>Date</th></tr>
-      {% for l in hof_301 %}
-        <tr>
-          <td>{{ l.joueur }}</td>
-          <td><strong>{{ l.manches }}</strong></td>
-          <td>{{ l.adversaire }}</td>
-          <td>{{ (l.date or '')[:10] }}</td>
-        </tr>
-      {% endfor %}
-    </table>
-  {% else %}
-    <p>Aucun 301 réussi « tout pile » pour le moment.</p>
-  {% endif %}
+        {% for l in s.lignes %}
+          <tr>
+            <td class="rang">
+              {% if loop.index == 1 %}🥇
+              {% elif loop.index == 2 %}🥈
+              {% elif loop.index == 3 %}🥉
+              {% elif loop.index == 4 %}<span class="cible cible-verte">🎯</span>
+              {% else %}<span class="cible cible-rouge">🎯</span>
+              {% endif %}
+            </td>
+            <td>{{ l.joueur }}</td>
+            {% if s.mode == 'toujours_plus' %}
+              <td><strong>{{ l.total }}</strong></td>
+              <td>{{ l.adversaire }} ({{ l.total_adv }})</td>
+            {% else %}
+              <td><strong>{{ l.manches }}</strong></td>
+              <td>{{ l.adversaire }}</td>
+            {% endif %}
+            <td>{{ (l.date or '')[:10] }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="hof-vide">Aucune partie terminée pour cette combinaison.</p>
+    {% endif %}
+  {% endfor %}
 </section>
 {% endblock %}

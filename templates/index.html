@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Compteur de tournois de fléchettes</h1>
+  {% if actif %}
+    <p>
+      Tournoi actif : <strong>{{ actif.tournoi.nom }}</strong>
+      (mode <strong>{{ actif.tournoi.mode }}</strong>{% if actif.tournoi.sous_mode == 'sadique' %},
+      sous-mode <strong>sadique</strong>{% endif %})<br>
+      Matchs restants à jouer : <strong>{{ actif.restants }}</strong>
+    </p>
+    <p><a class="btn" href="{{ url_for('voir_tournoi', tournoi_id=actif.tournoi.id) }}">Voir le tournoi</a></p>
+  {% else %}
+    <p>Aucun tournoi actif pour le moment.</p>
+    <p><a class="btn" href="{{ url_for('creer_tournoi') }}">Créer un tournoi</a></p>
+  {% endif %}
+</section>
+{% endblock %}

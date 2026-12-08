@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fléchettes — Tournois{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <span class="logo">🎯 Fléchettes</span>
+    <a href="{{ url_for('index') }}">Accueil</a>
+    <a href="{{ url_for('voir_tournoi_actif') }}">Tournoi actif</a>
+    <a href="{{ url_for('creer_tournoi') }}">Nouveau tournoi</a>
+    <a href="{{ url_for('hall_of_fame') }}">Hall of Fame</a>
+    <a href="{{ url_for('historique') }}">Historique</a>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash">
+          {% for msg in messages %}<li>{{ msg }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Créer un tournoi</h1>
+  <form method="post">
+    <p>
+      <label for="nom">Nom du tournoi</label><br>
+      <input type="text" id="nom" name="nom" required placeholder="Ex. Championnat du vendredi soir">
+    </p>
+
+    <fieldset>
+      <legend>Mode de jeu</legend>
+      <label><input type="radio" name="mode" value="toujours_plus" checked>
+        Toujours plus (on additionne les points, 10 manches)</label><br>
+      <label><input type="radio" name="mode" value="501"> 501 (décompte, premier à 0)</label><br>
+      <label><input type="radio" name="mode" value="301"> 301 (décompte, premier à 0)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sous-mode</legend>
+      <label><input type="radio" name="sous_mode" value="normal" checked>
+        Normal (un lancer raté vaut 0 point)</label><br>
+      <label><input type="radio" name="sous_mode" value="sadique">
+        Sadique (Toujours plus : le raté soustrait le max des lancers précédents ;
+        501/301 : le raté clôt la manche)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Joueurs (au moins 2)</legend>
+      <div id="liste-joueurs"></div>
+      <p>
+        <input type="text" id="champ-joueur" placeholder="Nom d'un joueur">
+        <button type="button" id="ajouter-joueur">Ajouter</button>
+      </p>
+      <p class="hint">Les matchs (round-robin : chacun contre chacun une fois) seront générés automatiquement.</p>
+    </fieldset>
+
+    <p><button type="submit" class="btn">Créer le tournoi</button></p>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const liste = document.getElementById("liste-joueurs");
+  document.getElementById("ajouter-joueur").addEventListener("click", () => {
+    const champ = document.getElementById("champ-joueur");
+    const v = champ.value.trim();
+    if (!v) return;
+    champ.value = "";
+    const item = document.createElement("div");
+    item.className = "joueur-ajoute";
+    item.textContent = v + " ";
+    const hidden = document.createElement("input");
+    hidden.type = "hidden";
+    hidden.name = "joueurs";
+    hidden.value = v;
+    const suppr = document.createElement("button");
+    suppr.type = "button";
+    suppr.textContent = "✕";
+    suppr.addEventListener("click", () => item.remove());
+    item.appendChild(hidden);
+    item.appendChild(suppr);
+    liste.appendChild(item);
+  });
+</script>
+{% endblock %}

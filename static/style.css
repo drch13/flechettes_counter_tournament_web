@@ -1,0 +1,136 @@
+/* Fond violet #6F0081 avec effet dégradé animé "shiny" */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f5eefc;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #1e0026 0%,
+    #4a0058 20%,
+    #6F0081 40%,
+    #c07ae0 50%,
+    #6F0081 60%,
+    #4a0058 80%,
+    #1e0026 100%
+  );
+  background-size: 400% 400%;
+  animation: shiny 14s ease-in-out infinite;
+}
+
+@keyframes shiny {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1.5rem;
+  background: rgba(20, 0, 30, 0.55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav .logo { font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+nav a { color: #f0d9ff; text-decoration: none; }
+nav a:hover { color: #ffffff; text-decoration: underline; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+h1 { margin-top: 0; }
+h2 { border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 0.3rem; }
+
+table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+th, td { padding: 0.45rem 0.7rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left; }
+th { background: rgba(255, 255, 255, 0.08); }
+
+a { color: #ffd6ff; }
+
+.btn, button {
+  background: #8e24aa;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:hover, .btn:hover { background: #ab47bc; }
+
+input[type="text"] {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+input[type="text"]::placeholder { color: rgba(255, 255, 255, 0.5); }
+
+fieldset {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+}
+legend { padding: 0 0.4rem; font-weight: 600; }
+
+.flash {
+  list-style: none;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 213, 79, 0.18);
+  border: 1px solid rgba(255, 213, 79, 0.5);
+  border-radius: 8px;
+}
+
+.hint { font-size: 0.85rem; opacity: 0.75; }
+
+.joueur-ajoute { margin: 0.2rem 0; }
+.joueur-ajoute button { padding: 0.1rem 0.5rem; margin-left: 0.4rem; background: #5e0f70; }
+
+/* Saisie d'un match */
+.duel { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.joueur {
+  flex: 1 1 320px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+.slots { min-height: 2rem; margin-bottom: 0.5rem; }
+.slot {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
+.slot.vide { opacity: 0.35; font-weight: 400; }
+
+.pave .mult { display: flex; gap: 6px; margin-bottom: 6px; }
+.pave .mult button.sel { background: #ffd54f; color: #4a0058; font-weight: 700; }
+.pave .chiffres { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.pave .chiffres button { padding: 0.45rem 0; }
+.pave .chiffres button.rate { background: #7a1f2b; }
+.pave .chiffres button.rate:hover { background: #9c2837; }
+.pave p { margin: 0.6rem 0 0; }
+.pave p button { margin-right: 6px; background: #5e0f70; font-size: 0.85rem; }
+
+#resultat { font-weight: 600; color: #ffd54f; }

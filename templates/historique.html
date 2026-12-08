@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Historique des tournois</h1>
+  {% if tournois %}
+    <table>
+      <tr><th>Nom</th><th>Mode</th><th>Sous-mode</th><th>Créé le</th><th>Statut</th><th></th></tr>
+      {% for t in tournois %}
+        <tr>
+          <td>{{ t.nom }}</td>
+          <td>{{ t.mode }}</td>
+          <td>{{ t.sous_mode }}</td>
+          <td>{{ t.date_creation[:10] }}</td>
+          <td>{{ t.statut }}</td>
+          <td><a href="{{ url_for('voir_tournoi', tournoi_id=t.id) }}">Voir</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Aucun tournoi enregistré pour le moment.</p>
+  {% endif %}
+</section>
+{% endblock %}

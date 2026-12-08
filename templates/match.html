@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Match — Fléchettes{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ match.nom_j1 }} vs {{ match.nom_j2 }}</h1>
+  <p>
+    Tournoi « {{ match.tournoi_nom }} » — mode <strong>{{ match.mode }}</strong>
+    {% if match.sous_mode == 'sadique' %}(sous-mode <strong>sadique</strong>){% endif %}
+    — statut : {{ match.statut }}
+  </p>
+
+  {% if match.statut == 'a_jouer' %}
+    <h2>Manche {{ etat.prochaine_manche }} / {{ 10 }}</h2>
+    <div class="duel">
+      {% for cle, nom, jid in [('j1', match.nom_j1, match.joueur1_id), ('j2', match.nom_j2, match.joueur2_id)] %}
+        <div class="joueur" id="panneau-{{ cle }}">
+          <h3>{{ nom }}</h3>
+          <p>
+            Total : <strong>{{ etat.joueurs[jid].total }}</strong>
+            {% if match.mode != 'toujours_plus' %}
+              — Reste : <strong>{{ etat.joueurs[jid].reste }}</strong>
+            {% endif %}
+          </p>
+          <div class="slots" id="slots-{{ cle }}"></div>
+          <div class="pave" id="pave-{{ cle }}">
+            <div class="mult">
+              <button type="button" data-mult="S" class="sel">Simple</button>
+              <button type="button" data-mult="D">Double</button>
+              <button type="button" data-mult="T">Triple</button>
+            </div>
+            <div class="chiffres">
+              {% for n in range(1, 21) %}<button type="button" data-num="{{ n }}">{{ n }}</button>{% endfor %}
+              <button type="button" data-num="25">25</button>
+              <button type="button" data-num="B">Bull</button>
+              <button type="button" data-num="X" class="rate">Raté (X)</button>
+            </div>
+            <p>
+              <button type="button" class="effacer">Annuler le dernier</button>
+              <button type="button" class="tout-effacer">Tout effacer</button>
+            </p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <p><button type="button" id="valider-manche" class="btn">Valider la manche</button></p>
+    <p id="resultat"></p>
+  {% else %}
+    <p>
+      Match terminé.
+      {% if match.vainqueur_id %}
+        Vainqueur : <strong>{{ match.nom_j1 if match.vainqueur_id == match.joueur1_id else match.nom_j2 }}</strong>
+        ({{ match.points_match_j1 }}–{{ match.points_match_j2 }} pts de match)
+      {% else %}
+        Match nul ({{ match.points_match_j1 }}–{{ match.points_match_j2 }} pts de match)
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if manches %}
+    <h2>Détail des manches</h2>
+    <table>
+      <tr><th>Manche</th><th>Joueur</th><th>Lancers</th><th>Score</th><th>Note</th></tr>
+      {% for mn in manches %}
+        <tr>
+          <td>{{ mn.numero }}</td>
+          <td>{{ mn.joueur_nom }}</td>
+          <td>
+            {% for l in lancers[mn['id']] %}
+              {{ l.zone }}({{ l.points_retenus }}{% if l.points_retenus != l.points_bruts %}, brut {{ l.points_bruts }}{% endif %}){% if not loop.last %}, {% endif %}
+            {% endfor %}
+          </td>
+          <td>{{ mn.score }}</td>
+          <td>
+            {% if mn.bust %}bust — manche annulée{% endif %}
+            {% if mn.cloturee %}clôturée par un raté{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if match.statut == 'a_jouer' %}
+<script>
+  const MATCH_ID = {{ match.id }};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endif %}
+{% endblock %}

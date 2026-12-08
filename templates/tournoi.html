@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ tournoi.nom }} — Fléchettes{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Tournoi « {{ tournoi.nom }} »</h1>
+  <p>
+    Mode : <strong>{{ tournoi.mode }}</strong>
+    {% if tournoi.sous_mode == 'sadique' %}(sous-mode <strong>sadique</strong>){% endif %}
+    — créé le {{ tournoi.date_creation[:10] }} — statut : {{ tournoi.statut }}
+  </p>
+  <p>Joueurs : {{ joueurs | map(attribute='nom') | join(', ') }}</p>
+
+  <h2>Matchs</h2>
+  <table>
+    <tr><th>#</th><th>Joueur 1</th><th>Score</th><th>Joueur 2</th><th>Statut</th><th></th></tr>
+    {% for m in matchs %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ m.nom_j1 }}</td>
+        <td>{{ m.score_j1 }} – {{ m.score_j2 }}</td>
+        <td>{{ m.nom_j2 }}</td>
+        <td>
+          {% if m.statut == 'termine' %}
+            terminé —
+            {% if m.nom_vainqueur %}
+              vainqueur : <strong>{{ m.nom_vainqueur }}</strong> ({{ m.points_match_j1 }}–{{ m.points_match_j2 }} pts de match)
+            {% else %}
+              match nul ({{ m.points_match_j1 }}–{{ m.points_match_j2 }} pts de match)
+            {% endif %}
+          {% else %}
+            à jouer
+          {% endif %}
+        </td>
+        <td><a href="{{ url_for('voir_match', match_id=m.id) }}">{% if m.statut == 'a_jouer' and actif %}Saisir{% else %}Voir{% endif %}</a></td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Classement</h2>
+  <table>
+    <tr>
+      <th>Joueur</th><th>Matchs joués</th><th>Points de match</th>
+      <th>Points de fléchettes</th><th>Goal average</th>
+    </tr>
+    {% for c in classement %}
+      <tr>
+        <td>{{ c.nom }}</td>
+        <td>{{ c.joues }}</td>
+        <td>{{ c.pts_match }}</td>
+        <td>{{ c.pts_flechettes }}</td>
+        <td>{{ "%+d"|format(c.ga) }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}
